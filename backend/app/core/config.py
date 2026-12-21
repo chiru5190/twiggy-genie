@@ -4,6 +4,11 @@ from typing import Literal
 from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+import os
+import certifi
+
+os.environ.setdefault("PGSSLROOTCERT", certifi.where())
+
 ROOT = Path(__file__).resolve().parents[3]
 
 class Settings(BaseSettings):
